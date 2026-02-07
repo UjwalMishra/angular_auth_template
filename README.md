@@ -74,6 +74,4 @@ sequenceDiagram
     Pages-->>User: Update UI (Signals)
 ```
 
-## 🛠️ Pending Features
-- **Audit Logging**: Tracking sensitive actions, login history, and security events (currently in planning).
-- **Comprehensive Unit Tests**: Expanding the `spec.ts` coverage for all core services and features.
+Video :- https://drive.google.com/file/d/1aDcchFMOiusZVpVXOhz1bZu1W6DuMS8g/view?usp=sharing
