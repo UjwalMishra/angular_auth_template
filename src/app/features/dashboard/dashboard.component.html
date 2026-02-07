@@ -1,0 +1,7 @@
+<div class="dashboard-container">
+    <h1>Dashboard</h1>
+    <p>Welcome, <b>{{ authService.currentUser()?.name }}</b>!</p>
+    <p>Role: <span class="role-badge">{{ authService.currentUser()?.role }}</span></p>
+    <hr>
+    <button (click)="authService.logout()" class="logout-button">Logout</button>
+</div>

@@ -1,0 +1,18 @@
+<div class="signup-container">
+    <h2>Create Account</h2>
+    @if (error()) {
+    <p class="error-text">{{ error() }}</p>
+    }
+    <form (submit)="onSignup()">
+        <input type="text" [(ngModel)]="username" name="username" placeholder="Username" class="form-input" required>
+        <input type="email" [(ngModel)]="email" name="email" placeholder="Email" class="form-input" required>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="Password" class="form-input"
+            required>
+        <button type="submit" [disabled]="loading()" class="submit-button">
+            {{ loading() ? 'Creating account...' : 'Sign Up' }}
+        </button>
+    </form>
+    <p class="login-link">
+        Already have an account? <a routerLink="/login">Login here</a>
+    </p>
+</div>

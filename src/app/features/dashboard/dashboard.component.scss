@@ -1,0 +1,35 @@
+.dashboard-container {
+    padding: 20px;
+    font-family: sans-serif;
+
+    h1 {
+        color: #333;
+    }
+
+    .role-badge {
+        background: #eee;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-weight: bold;
+    }
+
+    hr {
+        margin: 20px 0;
+        border: 0;
+        border-top: 1px solid #eee;
+    }
+
+    .logout-button {
+        padding: 10px 20px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: bold;
+
+        &:hover {
+            background: #c82333;
+        }
+    }
+}

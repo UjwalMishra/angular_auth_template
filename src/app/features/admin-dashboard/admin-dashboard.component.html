@@ -1,0 +1,65 @@
+<div class="admin-container">
+    <header class="admin-header">
+        <h1>Admin Control Center</h1>
+        <div class="user-info">
+            <span>Welcome, <b>{{ authService.currentUser()?.name }}</b></span>
+            <button (click)="authService.logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-content">
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p class="stat-value">48</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Sessions</h3>
+                <p class="stat-value">6</p>
+            </div>
+            <div class="stat-card">
+                <h3>API Requests (24h)</h3>
+                <p class="stat-value">2k</p>
+            </div>
+            <div class="stat-card">
+                <h3>System Status</h3>
+                <p class="stat-value status-ok">Healthy</p>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <h2>User Management</h2>
+            <div class="table-placeholder">
+                <p>System users will be listed here...</p>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <h2>Audit & Security Logs</h2>
+            <div class="audit-table-wrapper">
+                <table class="audit-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Action</th>
+                            <th>User</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let log of auditLogs">
+                            <td class="timestamp-col">{{ log.timestamp | date:'short' }}</td>
+                            <td>
+                                <span class="action-badge" [class]="getActionClass(log.action)">
+                                    {{ log.action }}
+                                </span>
+                            </td>
+                            <td>{{ log.user }}</td>
+                            <td class="details-col">{{ log.details }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>

@@ -1,59 +1,79 @@
-# EnterpriseAngularApp
+# Enterprise-Ready Angular Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+This project is a scalable, secure, and maintainable Angular application built following enterprise best practices. It serves as a comprehensive demonstration of advanced Angular concepts and secure authentication/authorization patterns.
 
-## Development server
+## 🚀 Accomplishments
 
-To start a local development server, run:
+### Module 15–16: Security & Testing
+- **JWT Interceptor**: Implemented a robust HTTP interceptor to automatically attach Bearer tokens to outgoing requests and handle token refreshment seamlessly.
+- **Unit Testing**: Project structured for testing using Vitest and JSDOM, ready for comprehensive component and service validation.
+- **Admin Panel**: Built a dedicated Admin Dashboard with restricted access, statistical overviews, and an integrated **Audit Logging** UI.
+- **Role-Based Access Control (RBAC)**: Secure authorization system using `roleGuard` and `authGuard`.
 
-```bash
-ng serve
+### Module 17–18: Advanced Angular
+- **Standalone Components**: 100% adoption of the standalone component architecture for improved modularity and less boilerplate.
+- **Angular Signals**: Utilized Signals for reactive, efficient, and fine-grained state management across the application (e.g., `AuthService`).
+- **Enterprise Best Practices**:
+  - Type-safe environment configuration with `env.d.ts`.
+  - Scalable folder structure (Core, Features, Shared).
+  - Advanced Routing with functional guards/redirects.
+
+## 🏗️ Application Architecture & Flow
+
+```mermaid
+graph TD
+    subgraph "Frontend Layer (Angular 21)"
+        UI[Standalone Components]
+        State[Signals State Management]
+        G[Guards: Auth, Guest, Role]
+        I[JWT Interceptor]
+        S[AuthService & API]
+    end
+
+    subgraph "Backend Layer (Node.js/Mongoose)"
+        C[Auth Controller]
+        AS[Auth Service]
+        M[User Model]
+        DB[(MongoDB)]
+    end
+
+    subgraph "Security Flow"
+        Req[User Request] --> G
+        G -->|Authorized| UI
+        UI --> State
+        State --> S
+        S --> I
+        I -->|Authenticated Request| C
+        C --> AS
+        AS --> M
+        M --> DB
+    end
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🔄 User Flow Diagram
 
-## Code scaffolding
+```mermaid
+sequenceDiagram
+    participant User
+    participant Guard
+    participant Pages
+    participant API
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+    User->>Guard: Visit /dashboard
+    alt Not Logged In
+        Guard-->>User: Redirect to /login
+    else Logged In (User Role)
+        Guard-->>Pages: Show User Dashboard
+    else Logged In (Admin Role)
+        Guard-->>Pages: Show Admin Dashboard
+    end
 
-```bash
-ng generate component component-name
+    User->>Pages: Performs Action
+    Pages->>API: HTTP Request + Bearer Token
+    API-->>Pages: JSON Response
+    Pages-->>User: Update UI (Signals)
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🛠️ Pending Features
+- **Audit Logging**: Tracking sensitive actions, login history, and security events (currently in planning).
+- **Comprehensive Unit Tests**: Expanding the `spec.ts` coverage for all core services and features.
